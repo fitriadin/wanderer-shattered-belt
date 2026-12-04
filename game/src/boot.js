@@ -276,6 +276,13 @@ function updateFlight(dt) {
   updateParticles(dt);
   updateFloats(dt);
 
+  if (r.fuel < 25 && !game.lowFuelWarned) {
+    game.lowFuelWarned = true;
+    addLog(game, "Fuel below 25%. Brumal's ice, the comet, and the derelict can refill the tanks — plan the route.", "hazard");
+    sound.playAlarm();
+    renderLog(game);
+  }
+  if (r.fuel >= 40) game.lowFuelWarned = false;
   if (r.fuel <= 0) {
     r.fuel = 0;
     finishGameOver(game, "Fuel exhausted. The Wanderer drifts silent in the Belt, her chart unfinished.");
